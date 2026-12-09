@@ -58,6 +58,17 @@ def band_rom():
     return "\n".join(lines)
 
 
+def check_cycle_budget():
+    """The filter bank must finish every band before the next sample arrives."""
+    per_pass = 2 * C.COEF_W + 3          # MUL1, UPDL, CALCH, MUL2, UPDB
+    need = sum(p * per_pass + 2 for _, _, p, _ in M.band_table()) + 3
+    have = C.PDM_DIV * C.CIC_R
+    print(f"filter bank needs {need} of {have} clocks per sample")
+    if need > have - 16:
+        sys.exit(f"too slow: {need} clocks needed, {have} available - "
+                 "raise CLK_HZ or use a faster multiplier")
+
+
 def params_block():
     p = {
         "N_BANDS": C.N_BANDS, "BAND_LOG2": int(math.log2(C.N_BANDS)),
@@ -76,6 +87,7 @@ def params_block():
 
 
 def main():
+    check_cycle_budget()
     with open(os.path.join(SRC, "band_rom.v"), "w", newline="\n") as f:
         f.write(band_rom())
     top = os.path.join(SRC, "project.v")

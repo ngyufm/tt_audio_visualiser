@@ -11,7 +11,7 @@ PDM mic ──► CIC decimator ──► 8 × state-variable ──► |B|, gai
                                  multiplier)
 ```
 
-**1. Input.** The chip outputs a 3.125 MHz clock (clk/16) for a MEMS PDM
+**1. Input.** The chip runs from a 25 MHz clock and outputs a 3.125 MHz clock (clk/8) for a MEMS PDM
 microphone and samples its 1-bit data once per clock. `ui_in[7]` chooses
 which half of the clock cycle to sample, to match the microphone's L/R
 SELECT pin. Alternatively, in **line-in mode** (`ui_in[1]` = 1) the chip
@@ -43,7 +43,7 @@ Chamberlin filter becomes unstable as F approaches 2 − q.
 
 All products go through **one bit-serial shift-and-add multiplier**: one
 coefficient bit per clock, 16 clocks per product. A full update of all 8
-bands takes about 370 of the 1024 clocks available per sample. Filter state
+bands takes about 370 of the 512 clocks available per sample. Filter state
 is 22 bits wide. The 60 Hz band has F = 0.0077, so its updates are about
 130× smaller than the state. The Python model showed that with 18-bit state
 a −60 dBFS bass tone vanished into rounding error, while 22 bits keep the
@@ -62,13 +62,19 @@ Bars run 0–15, and a full column of 16 LEDs indicates clipping.
 with its running mean (time constant about 0.34 s). `uo_out[3]` goes high
 for at least 84 ms when the peak exceeds 1.5× the mean.
 
-**5. WS2812 driver.** Bit slots are 62 clocks long (1.24 µs). A 0 bit is
-high for 20 clocks (0.4 µs) and a 1 bit for 40 clocks (0.8 µs). Colours go
+**5. WS2812 driver.** Bit slots are 31 clocks long (1.24 µs). A 0 bit is
+high for 10 clocks (0.4 µs) and a 1 bit for 20 clocks (0.8 µs). Colours go
 out G, R, B, MSB first. Each LED's colour is computed when it is sent, from
 its column, row, the column's bar height, the palette and the brightness.
 The latch gap is produced by running the counters through a 9th "phantom"
 column with the output held low, giving 476 µs (the spec needs ≥ 300 µs).
 The display refreshes 233 times a second.
+
+**Why 25 MHz?** At 50 MHz the design met timing on typical silicon but
+failed by 14 ns at the slow process corner (125 °C, 3.0 V): there, a 23-bit
+add plus saturation takes about 30 ns. Nothing in the design needs 50 MHz,
+because the audio and LED timings are fixed in µs, so halving the clock
+gives the logic 40 ns per step.
 
 Every arithmetic step is mirrored by the bit-exact Python model in
 `model/`, and the cocotb tests check the chip's bar registers against it

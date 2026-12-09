@@ -8,8 +8,10 @@ and the RTL, the model and the cocotb tests all stay in step.
 import math
 
 # ---------------------------------------------------------------- clocks
-CLK_HZ = 50_000_000
-PDM_DIV = 16                      # PDM clock = clk / 16 = 3.125 MHz
+# 25 MHz, not 50: on GF180 a 23-bit add + saturate takes ~30 ns at the slow
+# corner (125 C, 3.0 V), so 50 MHz only closed timing on typical silicon.
+CLK_HZ = 25_000_000
+PDM_DIV = 8                       # PDM clock = clk / 8 = 3.125 MHz
 PDM_HZ = CLK_HZ / PDM_DIV
 
 # ---------------------------------------------------------------- CIC
@@ -60,9 +62,9 @@ BEAT_HOLD = 8                     # keep flash on for >= 8 ticks (~84 ms)
 # ---------------------------------------------------------------- LEDs
 N_COLS = N_BANDS
 N_ROWS = 16                       # LEDs per column (power of two)
-T_BIT = 62                        # 1.24 us  (WS2812: 1.25 us +/- 600 ns)
-T0H = 20                          # 0.40 us  (spec 0.40 +/- 0.15)
-T1H = 40                          # 0.80 us  (spec 0.80 +/- 0.15)
+T_BIT = 31                        # 1.24 us  (WS2812: 1.25 us +/- 600 ns)
+T0H = 10                          # 0.40 us  (spec 0.40 +/- 0.15)
+T1H = 20                          # 0.80 us  (spec 0.80 +/- 0.15)
 RESET_LEDS = 11                   # 11 "phantom" LEDs x 24 bits x 1.24 us = 327 us low
 
 

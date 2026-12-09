@@ -1,7 +1,8 @@
 /*
  * PDM front end
  * -------------
- * Makes the PDM clock (clk / 2^DIV_LOG2) and samples one bit per PDM period.
+ * Makes the PDM clock (clk / 2^DIV_LOG2, 25 MHz / 8 = 3.125 MHz) and samples
+ * one bit per PDM period.
  *
  * Microphone mode (linein = 0)
  *   A MEMS PDM mic drives its data a short time after one clock edge and

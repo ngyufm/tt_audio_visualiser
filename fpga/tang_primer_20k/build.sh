@@ -13,14 +13,14 @@ SRC=../../src
 mkdir -p build
 
 yosys -q -l build/yosys.log -p "
-  read_verilog -sv fpga_top.v \
+  read_verilog -sv fpga_top.v tables.v \
     $SRC/project.v $SRC/pdm_frontend.v $SRC/cic.v $SRC/svf_bank.v $SRC/band_rom.v $SRC/ws2812.v;
   synth_gowin -top fpga_top -json build/visualiser.json"
 
 nextpnr-himbaechel -q -l build/nextpnr.log \
   --json build/visualiser.json --write build/visualiser_pnr.json \
   --device GW2A-LV18PG256C8/I7 --vopt family=GW2A-18 --vopt cst=tang_primer_20k.cst \
-  --freq 50
+  --freq 25
 
 gowin_pack -d GW2A-18 -o build/visualiser.fs build/visualiser_pnr.json
 grep -E "Max frequency for clock|Device utilisation" -A12 build/nextpnr.log | grep -E "MHz|LUT|DFF|ALU|MUX|PLL" || true

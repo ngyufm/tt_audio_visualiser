@@ -5,6 +5,7 @@
  * T_BIT-clock slot that starts high:
  *     '0' : high for T0H clocks, then low       (0.40 us of 1.24 us)
  *     '1' : high for T1H clocks, then low       (0.80 us of 1.24 us)
+ * (at 25 MHz: T_BIT = 31, T0H = 10, T1H = 20)
  * After the last LED the line stays low for > 300 us ("reset"), which tells
  * the LEDs to latch the new colours.
  *

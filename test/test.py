@@ -193,7 +193,8 @@ async def tone_test(dut, freq, expect_band, amp=0.25, gain=0, ms=16.0):
     if not GL:
         # bit-exact: the chip's bar registers must equal the model's
         await RisingEdge(dut.user_project.x_valid)
-        await ClockCycles(dut.clk, 700)          # bank finishes in ~400 clocks
+        # the bank needs ~370 clocks; the next sample arrives after PDM_DIV*CIC_R
+        await ClockCycles(dut.clk, C.PDM_DIV * C.CIC_R - 40)
         n = counter.n
         expect = model_bars_per_sample(bits, gain)[n - 1]
         got = rtl_bars(dut)
@@ -257,7 +258,7 @@ async def test_linein_feedback(dut):
 
 @cocotb.test()
 async def test_pdm_clock(dut):
-    """PDM clock is clk/16 with 50% duty."""
+    """PDM clock is clk/PDM_DIV (3.125 MHz) with 50% duty."""
     await start(dut)
     await RisingEdge(dut.pdm_clk)
     t0 = now_ns()
