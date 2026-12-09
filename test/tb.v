@@ -7,9 +7,13 @@
 module tb ();
 
   // Dump the signals to a FST file. You can view it with gtkwave or surfer.
+  // The audio tests simulate >10 ms, so dumping is skipped with +nodump
+  // (the Makefile adds it unless you run `make WAVES=1`).
   initial begin
-    $dumpfile("tb.fst");
-    $dumpvars(0, tb);
+    if (!$test$plusargs("nodump")) begin
+      $dumpfile("tb.fst");
+      $dumpvars(0, tb);
+    end
     #1;
   end
 
@@ -22,13 +26,19 @@ module tb ();
   wire [7:0] uo_out;
   wire [7:0] uio_out;
   wire [7:0] uio_oe;
+  // Named copies of the output pins, so cocotb can wait on their edges.
+  wire ws_out   = uo_out[0];  // WS2812 data
+  wire pdm_clk  = uo_out[1];  // PDM clock to the microphone
+  wire fb_out   = uo_out[2];  // delta-sigma feedback
+  wire beat_out = uo_out[3];  // beat flash
+  wire [3:0] bass_bar = uo_out[7:4];
+
 `ifdef GL_TEST
   wire VPWR = 1'b1;
   wire VGND = 1'b0;
 `endif
 
-  // Replace tt_um_example with your module name:
-  tt_um_example user_project (
+  tt_um_ngyufm_visualiser user_project (
 
       // Include power ports for the Gate Level test:
 `ifdef GL_TEST

@@ -11,3 +11,12 @@ test/sim_build
 test/__pycache__/
 test/results.xml
 test/gate_level_netlist.v
+
+# local tooling
+.venv/
+__pycache__/
+
+fpga/**/build/
+synth/area.log
+synth/*.lib
+test/sim_build/

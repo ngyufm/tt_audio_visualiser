@@ -1,0 +1,47 @@
+// Tang Primer 20K + Dock.  Pin names are FPGA balls, which the Dock prints
+// next to each header pin.  Buttons on bank 1.5 V use LVCMOS15.
+IO_LOC "clk27" H11;
+IO_PORT "clk27" IO_TYPE=LVCMOS33;
+
+IO_LOC "btn_rst_n" T3;
+IO_PORT "btn_rst_n" IO_TYPE=LVCMOS15 PULL_MODE=UP;
+IO_LOC "btn_test_n" T10;
+IO_PORT "btn_test_n" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "btn_pal_n" T2;
+IO_PORT "btn_pal_n" IO_TYPE=LVCMOS15 PULL_MODE=UP;
+IO_LOC "btn_bri_n" D7;
+IO_PORT "btn_bri_n" IO_TYPE=LVCMOS15 PULL_MODE=UP;
+IO_LOC "btn_gain_n" C7;
+IO_PORT "btn_gain_n" IO_TYPE=LVCMOS15 PULL_MODE=UP;
+
+IO_LOC "led[0]" L16;
+IO_LOC "led[1]" L14;
+IO_LOC "led[2]" N14;
+IO_LOC "led[3]" N16;
+IO_LOC "led[4]" A13;
+IO_LOC "led[5]" C13;
+IO_PORT "led[0]" IO_TYPE=LVCMOS33;
+IO_PORT "led[1]" IO_TYPE=LVCMOS33;
+IO_PORT "led[2]" IO_TYPE=LVCMOS33;
+IO_PORT "led[3]" IO_TYPE=LVCMOS33;
+IO_PORT "led[4]" IO_TYPE=LVCMOS33;
+IO_PORT "led[5]" IO_TYPE=LVCMOS33;
+
+IO_LOC "rgb_led" T9;
+IO_PORT "rgb_led" IO_TYPE=LVCMOS33;
+
+// PMOD (the header Sipeed's PT8211 example uses)
+IO_LOC "ws_out" T6;
+IO_PORT "ws_out" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "pdm_clk" R16;
+IO_PORT "pdm_clk" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "pdm_dat" P6;
+IO_PORT "pdm_dat" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "ds_fb" P15;
+IO_PORT "ds_fb" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "beat_out" T7;
+IO_PORT "beat_out" IO_TYPE=LVCMOS33;
+IO_LOC "linein_sel" P16;
+IO_PORT "linein_sel" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "edge_sel" R8;
+IO_PORT "edge_sel" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
