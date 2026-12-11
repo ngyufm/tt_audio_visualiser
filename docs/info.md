@@ -71,10 +71,18 @@ column with the output held low, giving 476 µs (the spec needs ≥ 300 µs).
 The display refreshes 233 times a second.
 
 **Why 25 MHz?** At 50 MHz the design met timing on typical silicon but
-failed by 14 ns at the slow process corner (125 °C, 3.0 V): there, a 23-bit
-add plus saturation takes about 30 ns. Nothing in the design needs 50 MHz,
-because the audio and LED timings are fixed in µs, so halving the clock
-gives the logic 40 ns per step.
+failed by 14 ns at the slow process corner (125 °C, 3.0 V). Nothing in the
+design needs 50 MHz, so the clock was halved to give the logic 40 ns per
+step. After place and route at 25 MHz, typical silicon (25 °C, 3.3 V) has
+16 ns to spare. The slow corner still misses by 7 ns, on the step that
+computes H = x − L − B/2 and saturates it. That is two wide subtractions and
+two wide comparisons in one clock. A chip at room temperature behaves like
+the typical corner, so 25 MHz is the intended clock. All audio and LED
+timings are derived from it, so do not run the design at a different
+frequency.
+
+**Size.** 2×2 tiles (711 × 325 µm). The design uses 6,066 standard cells
+(787 flip-flops), 135,000 µm² in total, which is 60% of the area.
 
 Every arithmetic step is mirrored by the bit-exact Python model in
 `model/`, and the cocotb tests check the chip's bar registers against it
@@ -98,6 +106,11 @@ number for number.
 6. `uo_out[7:4]` shows the bass bar height in binary. `uo_out[3]` flashes on
    kick drums.
 
+You can try the design before you have the chip. `fpga/tang_primer_20k/`
+runs this exact RTL on a Sipeed Tang Primer 20K. A built-in sine generator
+and delta-sigma modulator stand in for the microphone, and the bar heights
+are shown on PMOD LED modules.
+
 | Pin | Function |
 |---|---|
 | `ui_in[0]` | PDM data, or comparator output in line-in mode |
@@ -106,7 +119,7 @@ number for number.
 | `ui_in[5:4]` | palette |
 | `ui_in[6]` | test pattern |
 | `ui_in[7]` | PDM sample edge: 0 = just before the falling edge, 1 = just before the rising edge |
-| `uio_in[1:0]` | gain |
+| `uio_in[1:0]` | gain (all `uio` pins are inputs; `uio[7:2]` are unused) |
 | `uo_out[0]` | WS2812 data |
 | `uo_out[1]` | PDM clock, 3.125 MHz |
 | `uo_out[2]` | delta-sigma feedback |
