@@ -1,50 +1,55 @@
 # Tiny Tapeout project information
 project:
-  title:        ""      # Project title
-  author:       ""      # Your name
+  title:        "PDM Audio Spectrum Visualiser"      # Project title
+  author:       "ngyufm"      # Your name
   discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  ""      # One line description of what your project does
+  description:  "Real-time 8-band audio spectrum analyser: PDM mic -> CIC -> SVF filter bank -> WS2812 LED bar graph with beat detect"      # One line description of what your project does
   language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
-  clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
+  clock_hz:     25000000       # Clock frequency in Hz (or 0 if not applicable)
 
   # How many tiles your design occupies? A single tile is about 340x160 uM.
-  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 3x4 or 4x4
+  tiles: "2x2"          # 135k um^2 of std cells after PnR = 60% of the 2x2 die; a 1x2 (~112k um^2) is too small. Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 3x4 or 4x4
 
   # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_example"
+  top_module:  "tt_um_ngyufm_visualiser"
 
   # List your project's source files here.
   # Source files must be in ./src and you must list each source file separately, one per line.
   # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
   source_files:
     - "project.v"
+    - "pdm_frontend.v"
+    - "cic.v"
+    - "svf_bank.v"
+    - "band_rom.v"
+    - "ws2812.v"
 
 # The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
-  ui[3]: ""
-  ui[4]: ""
-  ui[5]: ""
-  ui[6]: ""
-  ui[7]: ""
+  ui[0]: "PDM data / comparator in"
+  ui[1]: "line-in mode"
+  ui[2]: "brightness[0]"
+  ui[3]: "brightness[1]"
+  ui[4]: "palette[0]"
+  ui[5]: "palette[1]"
+  ui[6]: "test pattern"
+  ui[7]: "PDM edge select"
 
   # Outputs
-  uo[0]: ""
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
+  uo[0]: "WS2812 data"
+  uo[1]: "PDM clock"
+  uo[2]: "delta-sigma feedback"
+  uo[3]: "beat"
+  uo[4]: "bass bar[0]"
+  uo[5]: "bass bar[1]"
+  uo[6]: "bass bar[2]"
+  uo[7]: "bass bar[3]"
 
   # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
+  uio[0]: "gain[0] (input)"
+  uio[1]: "gain[1] (input)"
   uio[2]: ""
   uio[3]: ""
   uio[4]: ""

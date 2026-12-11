@@ -23,6 +23,14 @@ jobs:
         shell: bash
         run: pip install -r test/requirements.txt
 
+      - name: Reference model unit tests
+        run: pytest -q model
+
+      - name: Regenerated ROM matches config
+        run: |
+          python model/gen_rom.py
+          git diff --exit-code src/band_rom.v src/project.v
+
       - name: Run tests
         run: |
           cd test

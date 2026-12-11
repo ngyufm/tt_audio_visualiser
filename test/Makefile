@@ -6,7 +6,7 @@ SIM ?= icarus
 FST ?= -fst # Use more efficient FST format
 TOPLEVEL_LANG ?= verilog
 SRC_DIR = $(PWD)/../src
-PROJECT_SOURCES = project.v
+PROJECT_SOURCES = project.v pdm_frontend.v cic.v svf_bank.v band_rom.v ws2812.v
 
 ifneq ($(GATES),yes)
 
@@ -33,6 +33,11 @@ endif
 
 # Allow sharing configuration between design and testbench via `include`:
 COMPILE_ARGS 		+= -I$(SRC_DIR)
+
+# Waveforms make the long audio tests very slow; opt in with `make WAVES=1`
+ifneq ($(WAVES),1)
+PLUSARGS += +nodump
+endif
 
 # Include the testbench sources:
 VERILOG_SOURCES += $(PWD)/tb.v
